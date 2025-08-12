@@ -13,6 +13,7 @@ public class CleanExtract {
             int lastDotIndex = segment.lastIndexOf('.');
 
             if (!segment.contains(".")) {
+                if (output.length() > 0) output.append(" ");
                 output.append(segment);
                 continue;
             }
@@ -28,6 +29,7 @@ public class CleanExtract {
                 extracted = " ";
             }
 
+            if (output.length() > 0) output.append(" ");
             output.append(extracted);
         }
 
