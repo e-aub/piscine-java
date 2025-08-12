@@ -1,8 +1,4 @@
 public class Chifoumi {
-    public enum ChifoumiAction{
-        ROCK, PAPER, SCISSOR
-    }
-
     public static ChifoumiAction getActionBeatenBy(ChifoumiAction action){
         switch (action){
             case ROCK:
