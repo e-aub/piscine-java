@@ -1,6 +1,8 @@
 public class StringConcat {
     public static String concat(String s1, String s2) {
-        if ((s1 == null || s1.isEmpty()) && (s2 == null || s2.isEmpty())) {
+        if (s1 == null && s2 == null) {
+            return null;
+        }else if (s1.isEmpty() && s2.isEmpty()){
             return "";
         }else if (s1 == null || s1.isEmpty()){
             return s2;
