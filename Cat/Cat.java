@@ -7,7 +7,7 @@ public class Cat{
             String line = reader.readLine();
 
             while (line != null){
-                System.out.println(line);
+                System.out.print(line);
                 line = reader.readLine();
             }  
             reader.close();
