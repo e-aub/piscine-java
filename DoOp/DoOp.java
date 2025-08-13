@@ -4,7 +4,7 @@ public class DoOp {
             // 
         // }
         if (args.length != 3){
-            return "invalid argc";
+            return "Error";
         }
 
         try{
@@ -21,10 +21,10 @@ public class DoOp {
             }else if (args[1] == "%"){
                 return Integer.toString(a % b);
             }else {
-                return "invalid op";
+                return "Error";
             }
         }catch(NumberFormatException e){
-            return "invalid input";
+            return "Error";
         }catch(ArithmeticException e){
             return "Error";
         }
