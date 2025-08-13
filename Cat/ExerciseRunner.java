@@ -12,6 +12,7 @@ public class ExerciseRunner {
         String output = outputStream.toString();
         // Reset out to stdout
         System.setOut(stdout);
+        System.out.println(output);
         System.out.println(output.equals("test input file"));
 
         ByteArrayOutputStream outputStream2 = new ByteArrayOutputStream();

@@ -3,14 +3,18 @@ import java.io.*;
 public class Cat{
     public static void cat(String[] args) throws IOException{
         for (String arg : args){
-            BufferedReader reader = new BufferedReader(new FileReader(arg));
-            String line = reader.readLine();
+            FileInputStream inputStream = new FileInputStream(arg);
+            byte[] buffer = new byte[1024];
 
-            while (line != null){
-                System.out.print(line);
-                line = reader.readLine();
+            int len = inputStream.read(buffer);
+
+            while (len != -1){
+                System.out.write(buffer);
+                len = inputStream.read(buffer);
+
             }  
-            reader.close();
+            
+            inputStream.close();
         }  
     } 
 
