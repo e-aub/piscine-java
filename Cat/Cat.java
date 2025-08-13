@@ -9,10 +9,9 @@ public class Cat{
             int len = inputStream.read(buffer);
 
             while (len != -1){
-                System.out.write(buffer);
+                System.out.write(buffer, 0, len);
                 len = inputStream.read(buffer);
-
-            }  
+            }
             
             inputStream.close();
         }  
