@@ -37,9 +37,9 @@ public class Capitalize {
                 if (word.length() > 1) {
                     result.append(word.substring(1));
                 }
-                if (i < words.length - 1) {
+                // if (i < words.length - 1) {
                     result.append(" ");
-                }
+                // }
             }
         }
         return result.toString();
