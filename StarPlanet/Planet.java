@@ -3,7 +3,7 @@ import java.util.Objects;
 public class Planet extends CelestialObject {
     private Star centerStar;
 
-    Planet(){
+    public Planet(){
         super();
         centerStar = new Star();
     }
