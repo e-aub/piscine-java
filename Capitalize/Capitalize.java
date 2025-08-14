@@ -18,9 +18,9 @@ public class Capitalize {
             currentPos += len;
         }
 
-        String capitalized = cap(acc.toString());
+        String capitalized = cap(new String(acc, 0, acc.length));
 
-        FileOutputStream output = new FileOutputStream(new File(args[0]));
+        FileOutputStream output = new FileOutputStream(new File(args[1]));
 
         output.write(capitalized.getBytes(), 0, capitalized.length());
         input.close();
