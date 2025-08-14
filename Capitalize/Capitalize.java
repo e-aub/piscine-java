@@ -5,7 +5,7 @@ public class Capitalize {
     public static void capitalize(String[] args) throws IOException {
         FileInputStream input = new FileInputStream(new File(args[0]));
         byte[] buff = new byte[1024];
-        byte[] acc = new byte[1024];
+        byte[] acc = new byte[2048];
         int currentPos = 0;
         int len;
 
@@ -35,11 +35,11 @@ public class Capitalize {
             if (!word.isEmpty()) {
                 result.append(Character.toUpperCase(word.charAt(0)));
                 if (word.length() > 1) {
-                    result.append(word.substring(1));
+                    result.append(word.substring(1).toLowerCase());
                 }
-                // if (i < words.length - 1) {
+                if (i < words.length - 1) {
                     result.append(" ");
-                // }
+                }
             }
         }
         return result.toString();
