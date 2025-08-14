@@ -1,5 +1,5 @@
 public class Star extends CelestialObject {
-    double magnitude;
+    private double magnitude;
 
     double getMagnitude(){
         return this.magnitude;
