@@ -16,7 +16,7 @@ public class Capitalize {
 
     static String cap(String s) {
         StringBuilder result = new StringBuilder();
-        String[] words = s.split("\\s+");
+        String[] words = s.trim().split("\\s+");
         for (int i = 0; i < words.length; i++) {
             String word = words[i];
             if (!word.isEmpty()) {
@@ -24,7 +24,7 @@ public class Capitalize {
                 if (word.length() > 1) {
                     result.append(word.substring(1));
                 }
-                if (i < words.length - 1) {
+                  if (i < words.length - 1) {
                     result.append(" ");
                 }
             }
