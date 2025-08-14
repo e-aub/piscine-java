@@ -1,29 +1,29 @@
 import java.io.*;
 
 public class Capitalize {
+
     public static void capitalize(String[] args) throws IOException {
         FileInputStream input = new FileInputStream(new File(args[0]));
         byte[] buff = new byte[1024];
         byte[] acc = new byte[1024];
-        int len = input.read(buff);
-        int currentPos = len;
-        while (len != -1) {
-            if (currentPos + len >  acc.length){
-                byte[] temp = new byte[(acc.length + len) * 2 ];
+        int currentPos = 0;
+        int len;
+
+        while ((len = input.read(buff)) != -1) {
+            if (currentPos + len > acc.length) {
+                byte[] temp = new byte[(acc.length + len) * 2];
                 System.arraycopy(acc, 0, temp, 0, currentPos);
                 acc = temp;
             }
             System.arraycopy(buff, 0, acc, currentPos, len);
-            len = input.read(buff);
             currentPos += len;
         }
+        input.close();
 
-        String capitalized = cap(new String(acc, 0, acc.length));
+        String capitalized = cap(new String(acc, 0, currentPos));
 
         FileOutputStream output = new FileOutputStream(new File(args[1]));
-
-        output.write(capitalized.getBytes(), 0, capitalized.length());
-        input.close();
+        output.write(capitalized.getBytes());
         output.close();
     }
 
