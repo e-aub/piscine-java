@@ -17,4 +17,6 @@ public class CelestialObject {
         z = 0.;
         name = "Soleil";
     };
+
+    
 }
