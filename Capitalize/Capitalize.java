@@ -2,16 +2,29 @@ import java.io.*;
 
 public class Capitalize {
     public static void capitalize(String[] args) throws IOException {
-        try (
-            BufferedReader reader = new BufferedReader(new FileReader(args[0]));
-            BufferedWriter writer = new BufferedWriter(new FileWriter(args[1]))
-        ) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                writer.write(cap(line));
-                writer.newLine();
+        FileInputStream input = new FileInputStream(new File(args[0]));
+        byte[] buff = new byte[1024];
+        byte[] acc = new byte[1024];
+        int len = input.read(buff);
+        int currentPos = len;
+        while (len != -1) {
+            if (currentPos + len >  acc.length){
+                byte[] temp = new byte[(acc.length + len) * 2 ];
+                System.arraycopy(acc, 0, temp, 0, currentPos);
+                acc = temp;
             }
+            System.arraycopy(buff, 0, acc, currentPos, len);
+            len = input.read(buff);
+            currentPos += len;
         }
+
+        String capitalized = cap(acc.toString());
+
+        FileOutputStream output = new FileOutputStream(new File(args[0]));
+
+        output.write(capitalized.getBytes(), 0, capitalized.length());
+        input.close();
+        output.close();
     }
 
     static String cap(String s) {
@@ -24,7 +37,7 @@ public class Capitalize {
                 if (word.length() > 1) {
                     result.append(word.substring(1));
                 }
-                  if (i < words.length - 1) {
+                if (i < words.length - 1) {
                     result.append(" ");
                 }
             }
