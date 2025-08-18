@@ -1,7 +1,7 @@
 public class Character {
     final int maxHealth;
     int currentHealth;
-    final String name;
+    private final String name;
     
     Character(String name, int maxHealth){
         this.maxHealth = maxHealth;
