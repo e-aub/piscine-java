@@ -73,7 +73,7 @@ abstract public class Character {
         return this.currentHealth;
     }
 
-    public void setCurrentHealth(int value){
+    protected public void setCurrentHealth(int value){
         this.currentHealth = value;
     }
 
