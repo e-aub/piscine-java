@@ -3,7 +3,7 @@ public class Character {
     private int currentHealth;
     private final String name;
     
-    Character(String name, int maxHealth){
+    public Character(String name, int maxHealth){
         this.maxHealth = maxHealth;
         this.currentHealth = maxHealth;
         this.name = name;
