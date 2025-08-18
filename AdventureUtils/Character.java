@@ -20,12 +20,11 @@ public class Character {
     }
 
     public static String printStatus(){
-        String formaterHeader = "------------------------------------------";
+        String formaterHeader = "------------------------------------------\n";
         String title = "Characters currently fighting :\n";
         String nobody = "Nobody's fighting right now !\n";
         StringBuilder result = new StringBuilder();
         result.append(formaterHeader);
-        result.append("\n");
         if (Character.allCharacters.size() == 0){
             result.append(nobody);
             result.append(formaterHeader);
