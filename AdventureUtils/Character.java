@@ -48,7 +48,7 @@ public class Character {
 
             second.attack(first);
             if (first.currentHealth == 0){
-                return first;
+                return second;
             }
         }
     }
