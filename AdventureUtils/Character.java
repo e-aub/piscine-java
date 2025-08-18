@@ -21,7 +21,7 @@ public class Character {
 
     public static String printStatus(){
         String formaterHeader = "------------------------------------------";
-        String title = "Characters currently fighting :\n";
+        String title = "Characters currently fighting : \n";
         String nobody = "Nobody's fighting right now !\n";
         StringBuilder result = new StringBuilder();
         result.append(formaterHeader);
@@ -33,6 +33,7 @@ public class Character {
         }
         result.append(title);
         for (Character character : Character.allCharacters){
+            result.append(" - ");
             result.append(character.toString());
             result.append("\n");
         }
