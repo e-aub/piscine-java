@@ -7,6 +7,9 @@ public class Monster extends Character{
 
     @Override
     public void takeDamage(int amount) throws DeadCharacterException {
+        if (this.getCurrentHealth() == 0){
+            return;
+        }
         int actualDamage = (int) Math.floor(amount * 0.8);
         int newHealth = this.getCurrentHealth() - actualDamage;
         this.setCurrentHealth(Math.max(0, newHealth));
