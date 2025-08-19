@@ -33,9 +33,6 @@ public class Templar extends Character implements Healer, Tank {
         }
         int newHealth = this.getCurrentHealth() - (amount - this.shield);
         this.setCurrentHealth(Math.max(0, newHealth));
-        if (this.getCurrentHealth() == 0) {
-            throw new DeadCharacterException(this);
-        }
     }
 
     @Override
