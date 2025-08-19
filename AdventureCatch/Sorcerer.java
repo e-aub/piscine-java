@@ -28,7 +28,9 @@ public class Sorcerer extends Character implements Healer  {
         }
         int newHealth = this.getCurrentHealth() - amount;
         this.setCurrentHealth(Math.max(0, newHealth));
-        
+        if (this.getCurrentHealth() == 0) {
+            throw new DeadCharacterException(this);
+        }
     }
 
     @Override
