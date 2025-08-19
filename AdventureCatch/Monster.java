@@ -18,6 +18,9 @@ public class Monster extends Character{
 
     @Override
     public void attack(Character character) throws DeadCharacterException {
+        if (this.getCurrentHealth() == 0){
+            throw new DeadCharacterException(this);
+        }
         character.takeDamage(this.getWeapon().getDamage());
         // 7
     }
