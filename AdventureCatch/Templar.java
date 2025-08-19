@@ -28,11 +28,11 @@ public class Templar extends Character implements Healer, Tank {
 
     @Override
     public void takeDamage(int amount) throws DeadCharacterException {
+        int newHealth = this.getCurrentHealth() - (amount - this.shield);
+        this.setCurrentHealth(Math.max(0, newHealth));
         if (this.getCurrentHealth() == 0){
             throw new DeadCharacterException(this);
         }
-        int newHealth = this.getCurrentHealth() - (amount - this.shield);
-        this.setCurrentHealth(Math.max(0, newHealth));
     }
 
     @Override
