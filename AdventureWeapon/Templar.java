@@ -32,7 +32,7 @@ public class Templar extends Character implements Healer, Tank {
     @Override
     public void attack(Character character) {
         this.heal(this);
-        character.takeDamage(6);     
+        character.takeDamage(this.getWeapon().getDamage());     
     }
 
 
