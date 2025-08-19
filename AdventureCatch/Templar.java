@@ -13,12 +13,12 @@ public class Templar extends Character implements Healer, Tank {
     }
     @Override
     public void heal(Character character) throws DeadCharacterException{
-        int current = character.getCurrentHealth();
-        int some = current + this.healCapacity;
-        character.setCurrentHealth(some >= character.getMaxHealth() ? character.getMaxHealth() : some);
         if (this.getCurrentHealth() == 0){
             throw new DeadCharacterException(this);
         }
+        int current = character.getCurrentHealth();
+        int some = current + this.healCapacity;
+        character.setCurrentHealth(some >= character.getMaxHealth() ? character.getMaxHealth() : some);
     }
 
     @Override
@@ -29,13 +29,10 @@ public class Templar extends Character implements Healer, Tank {
     @Override
     public void takeDamage(int amount) throws DeadCharacterException {
         if (this.getCurrentHealth() == 0){
-            return;
+            throw new DeadCharacterException(this);
         }
         int newHealth = this.getCurrentHealth() - (amount - this.shield);
         this.setCurrentHealth(Math.max(0, newHealth));
-        if (this.getCurrentHealth() == 0){
-            throw new DeadCharacterException(this);
-        }
     }
 
     @Override
