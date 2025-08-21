@@ -4,7 +4,7 @@ import java.util.List;
 public class ListSearchIndex {
     public static Integer findLastIndex(List<Integer> list, Integer value) {
         for (int i = list.size()-1; i >= 0; i--){
-            if (list.get(i) == value){
+            if (list.get(i).equals(value)){
                 return i;
             }
         }
@@ -12,7 +12,7 @@ public class ListSearchIndex {
     }
     public static Integer findFirstIndex(List<Integer> list, Integer value) {
         for (int i = 0; i <= list.size()-1; i++){
-            if (list.get(i) == value){
+            if (list.get(i).equals(value)){
                 return i;
             }
         }
