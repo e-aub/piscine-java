@@ -25,10 +25,10 @@ public class ListSearchIndex {
         return null;
     }
     public static List<Integer> findAllIndexes(List<Integer> list, Integer value) {
-        if (list == null){
-            return null;
-        }
         List<Integer> result = new ArrayList<Integer>();
+        if (list == null){
+            return result;
+        }
          for (int i = 0; i <= list.size()-1; i++){
             if (list.get(i).equals(value)){
                 result.add(i);
