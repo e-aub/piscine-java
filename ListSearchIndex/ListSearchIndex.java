@@ -21,7 +21,7 @@ public class ListSearchIndex {
     public static List<Integer> findAllIndexes(List<Integer> list, Integer value) {
         List<Integer> result = new ArrayList<Integer>();
          for (int i = 0; i <= list.size()-1; i++){
-            if (list.get(i) == value){
+            if (list.get(i).equals(value)){
                 result.add(i);
             }
         }
