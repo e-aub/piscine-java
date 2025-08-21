@@ -3,6 +3,9 @@ import java.util.List;
 
 public class ListSearchIndex {
     public static Integer findLastIndex(List<Integer> list, Integer value) {
+        if (list == null){
+            return null;
+        }
         for (int i = list.size()-1; i >= 0; i--){
             if (list.get(i).equals(value)){
                 return i;
@@ -11,6 +14,9 @@ public class ListSearchIndex {
         return null;
     }
     public static Integer findFirstIndex(List<Integer> list, Integer value) {
+        if (list == null){
+            return null;
+        }
         for (int i = 0; i <= list.size()-1; i++){
             if (list.get(i).equals(value)){
                 return i;
@@ -19,6 +25,9 @@ public class ListSearchIndex {
         return null;
     }
     public static List<Integer> findAllIndexes(List<Integer> list, Integer value) {
+        if (list == null){
+            return null;
+        }
         List<Integer> result = new ArrayList<Integer>();
          for (int i = 0; i <= list.size()-1; i++){
             if (list.get(i).equals(value)){
