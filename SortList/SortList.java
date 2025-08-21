@@ -6,6 +6,9 @@ import java.util.Comparator;
 public class SortList {
 
     public static List<Integer> sort(List<Integer> list) {
+        if (list == null){
+            return null;
+        }
         List<Integer> sorted = new ArrayList<>(list);
         sorted.sort(new Comparator<Integer>(){
             @Override
@@ -17,6 +20,9 @@ public class SortList {
     }
 
     public static List<Integer> sortReverse(List<Integer> list) {
+        if (list == null){
+            return null;
+        }
         List<Integer> sorted = new ArrayList<>(list);
 
         sorted.sort(new Comparator<Integer>(){
