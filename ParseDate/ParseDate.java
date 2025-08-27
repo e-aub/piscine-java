@@ -18,9 +18,12 @@ public class ParseDate {
 
     public static LocalTime parseTimeFormat(String stringDate) {
         // 09 heures du soir, 07 minutes et 23 secondes
+        if (stringDate == null){
+            return null;
+        }
         stringDate = stringDate.replace("heures du soir,", "PM").replace("heures du matin", "AM");
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("hh a mm 'minutes et' ss 'secondes'", Locale.FRENCH);
-        return stringDate != null ? LocalTime.parse(stringDate, fmt) : null;
+        return LocalTime.parse(stringDate, fmt);
     }
 
 }
