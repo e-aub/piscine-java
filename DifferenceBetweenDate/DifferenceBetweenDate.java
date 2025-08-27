@@ -13,17 +13,28 @@ public class DifferenceBetweenDate {
         // long minutes = duration.toMinutes() % 60;
         // long seconds = duration.toSeconds() % 60;
         // return String.format("%dH%dM%dS", hours, minutes, seconds);
+
+    if (localTime1 == null || localTime2 == null){
+        return null;
+    }
         
         Duration duration = Duration.between(localTime1, localTime2);
         return !duration.isNegative() ? duration : Duration.between(localTime2, localTime1);
     }
 
     public static Period periodBetweenDate(LocalDate date1, LocalDate date2) {
+        if (date1 == null || date2 == null){
+        return null;
+    }
         Period period = Period.between(date1, date2);
         return !period.isNegative() ? period : Period.between(date2, date1);
     }
 
     public static Long numberOfHoursBetweenDateTime(LocalDateTime dateTime1, LocalDateTime dateTime2) {
+        if (dateTime1 == null || dateTime2 == null){
+        return null;
+    }
+        
         Long hours = ChronoUnit.HOURS.between(dateTime1, dateTime2);
         return hours > 0 ? hours : ChronoUnit.HOURS.between(dateTime2, dateTime1);
     }
