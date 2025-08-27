@@ -10,7 +10,7 @@ public class RegexReplace {
 
     public static String obfuscateEmail(String s) {
         Set<String> dontHide = Set.of("com", "org", "net");
-        Pattern emailRegex = Pattern.compile("([\\p{Alpha}\\.]+)@([\\p{Alpha}\\.]+)");
+        Pattern emailRegex = Pattern.compile("([\\p{Alpha}\\._-]+)@([\\p{Alpha}.]+)");
         Matcher matcher = emailRegex.matcher(s);
         if (!matcher.matches()) {
             return s;
@@ -19,6 +19,7 @@ public class RegexReplace {
         Pattern beforeSeparatorRegex = Pattern.compile("^\\p{Alnum}+");
         Pattern afterSeparatorRegex = Pattern.compile("([._-]{1}\\p{Alnum}+)+");
         String userName = matcher.group(1);
+        // System.err.println(userName);
         Matcher beforeSeparatorMatcher = beforeSeparatorRegex.matcher(userName);
         beforeSeparatorMatcher.find();
         Matcher afterSeparatorMatcher = afterSeparatorRegex.matcher(userName);
@@ -26,6 +27,7 @@ public class RegexReplace {
         // StringBuilder obfuscatedEmail = new StringBuilder();
         while (afterSeparatorMatcher.find()) {
             String group = afterSeparatorMatcher.group();
+            // System.err.println(group);
             obfuscatedUsername.append(group.charAt(0) + "*".repeat(group.length() - 1));
         }
 
