@@ -4,7 +4,7 @@ import java.util.Set;
 
 public class RegexReplace {
     public static String removeUnits(String s) {
-        return s.replaceAll("(?<=\\d)(?:cm|€)\\s|(?:cm|€)$", " ");
+        return s.replaceAll("(?<=\\d)(?:(?:cm|€)\\s|(?:cm|€)$)", " ");
     }
 
     public static String obfuscateEmail(String s) {
