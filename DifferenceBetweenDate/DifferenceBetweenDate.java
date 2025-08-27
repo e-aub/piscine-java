@@ -4,24 +4,28 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.Period;
+import java.time.temporal.ChronoUnit;
 
 public class DifferenceBetweenDate {
 
     public static Duration durationBetweenTime(LocalTime localTime1, LocalTime localTime2) {
-        // Duration duration = 
         // long hours = duration.toHours();
         // long minutes = duration.toMinutes() % 60;
         // long seconds = duration.toSeconds() % 60;
         // return String.format("%dH%dM%dS", hours, minutes, seconds);
-        return Duration.between(localTime1, localTime2);
+        
+        Duration duration = Duration.between(localTime1, localTime2);
+        return !duration.isNegative() ? duration : Duration.between(localTime2, localTime1);
     }
 
     public static Period periodBetweenDate(LocalDate date1, LocalDate date2) {
-        return Period.between(date1, date2);
+        Period period = Period.between(date1, date2);
+        return !period.isNegative() ? period : Period.between(date2, date1);
     }
 
     public static Long numberOfHoursBetweenDateTime(LocalDateTime dateTime1, LocalDateTime dateTime2) {
-        return java.time.temporal.ChronoUnit.HOURS.between(dateTime1, dateTime2);
+        Long hours = ChronoUnit.HOURS.between(dateTime1, dateTime2);
+        return hours > 0 ? hours : ChronoUnit.HOURS.between(dateTime2, dateTime1);
     }
 
 }
