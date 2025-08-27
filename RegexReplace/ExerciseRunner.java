@@ -9,5 +9,7 @@ public class ExerciseRunner {
         System.out.println(RegexReplace.obfuscateEmail("john.doe@example.com"));
         System.out.println(RegexReplace.obfuscateEmail("jann@example.co.org"));
         System.out.println(RegexReplace.obfuscateEmail("jackob@example.fr"));
+        System.out.println(RegexReplace.removeUnits("15323cm"));
+
     }
 }
