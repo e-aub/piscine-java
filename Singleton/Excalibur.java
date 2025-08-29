@@ -13,7 +13,7 @@ public class Excalibur {
 
     String name;
 
-    public Excalibur(String name) {
+    private Excalibur(String name) {
         this.name = name;
     }
 
