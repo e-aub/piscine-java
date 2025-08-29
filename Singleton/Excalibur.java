@@ -9,7 +9,7 @@
 // Excalibur <-- Excalibur
 
 public class Excalibur {
-    static Excalibur instance;
+    static Excalibur INSTANCE;
 
     String name;
 
@@ -17,12 +17,12 @@ public class Excalibur {
         this.name = name;
     }
 
-    public static Excalibur getInstance() {
-        if (instance == null) {
-            instance = new Excalibur("Sword");
-            return instance;
+    public static Excalibur getINSTANCE() {
+        if (INSTANCE == null) {
+            INSTANCE = new Excalibur("Sword");
+            return INSTANCE;
         }
-        return instance;
+        return INSTANCE;
     }
 
     public String getName(){
