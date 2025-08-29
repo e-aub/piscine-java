@@ -9,7 +9,7 @@
 // Excalibur <-- Excalibur
 
 public class Excalibur {
-    static Excalibur INSTANCE;
+    private static Excalibur INSTANCE;
 
     String name;
 
